@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プレイヤー管理</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c7a3f">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👥 プレイヤー管理</h1>
+            <nav>
+                <a href="index.html">ホーム</a>
+                <a href="players.html" class="active">プレイヤー管理</a>
+                <a href="round.html">ラウンド開始</a>
+                <a href="ranking.html">ランキング</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="player-form-section">
+                <h2 id="formTitle">新規プレイヤー登録</h2>
+                <form id="playerForm">
+                    <input type="hidden" id="playerId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lastName">姓 <span class="required">*</span></label>
+                            <input type="text" id="lastName" required>
+                            <span class="error-message" id="lastNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firstName">名 <span class="required">*</span></label>
+                            <input type="text" id="firstName" required>
+                            <span class="error-message" id="firstNameError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">性別 <span class="required">*</span></label>
+                            <select id="gender" required>
+                                <option value="">選択してください</option>
+                                <option value="男性">男性</option>
+                                <option value="女性">女性</option>
+                                <option value="その他">その他</option>
+                            </select>
+                            <span class="error-message" id="genderError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthDate">生年月日 <span class="required">*</span></label>
+                            <input type="date" id="birthDate" required>
+                            <span class="error-message" id="birthDateError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">キャンセル</button>
+                        <button type="submit" class="btn btn-primary" id="saveBtn">登録</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="players-list-section">
+                <div class="section-header">
+                    <h2>登録済みプレイヤー</h2>
+                    <div class="player-count">
+                        <span id="playerCount">0</span>人
+                    </div>
+                </div>
+                
+                <div id="playersList" class="players-grid">
+                    <p class="empty-message">プレイヤーが登録されていません</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 グランドゴルフアプリ</p>
+        </footer>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="players.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>グランドゴルフ ランキング</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c7a3f">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 グランドゴルフ ランキング</h1>
+            <nav>
+                <a href="index.html">ホーム</a>
+                <a href="players.html">プレイヤー管理</a>
+                <a href="round.html">ラウンド開始</a>
+                <a href="ranking.html" class="active">ランキング</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="import-section">
+                <h2>データインポート</h2>
+                <div class="import-controls">
+                    <label for="csvImport" class="btn btn-secondary">
+                        📂 CSVファイルを選択
+                        <input type="file" id="csvImport" accept=".csv" multiple style="display: none;">
+                    </label>
+                    <button type="button" class="btn btn-secondary" id="clearDataBtn">データクリア</button>
+                </div>
+                <div id="importStatus" class="import-status"></div>
+            </section>
+
+            <section class="filter-section">
+                <h2>フィルター・並び替え</h2>
+                <div class="filter-controls">
+                    <div class="form-group">
+                        <label for="sortBy">並び替え</label>
+                        <select id="sortBy">
+                            <option value="score-asc">スコア（昇順）</option>
+                            <option value="score-desc">スコア（降順）</option>
+                            <option value="name-asc">名前（昇順）</option>
+                            <option value="date-desc">プレイ日（新しい順）</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filterGender">性別</label>
+                        <select id="filterGender">
+                            <option value="">すべて</option>
+                            <option value="男性">男性</option>
+                            <option value="女性">女性</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="applyFilterBtn">適用</button>
+                </div>
+            </section>
+
+            <section class="ranking-section">
+                <div class="section-header">
+                    <h2>ランキング表</h2>
+                    <div class="export-buttons">
+                        <button type="button" class="btn btn-secondary" id="exportCsvBtn">CSV出力</button>
+                        <button type="button" class="btn btn-secondary" id="exportPdfBtn">PDF出力</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="rankingTable">
+                        <thead>
+                            <tr>
+                                <th>順位</th>
+                                <th>名前</th>
+                                <th>性別</th>
+                                <th>生年月日</th>
+                                <th>年齢</th>
+                                <th>プレイ日</th>
+                                <th>合計スコア</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody">
+                            <tr>
+                                <td colspan="7" class="empty-message">データがありません。CSVファイルをインポートしてください。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="stats-summary" id="statsSummary"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 グランドゴルフランキングアプリ</p>
+        </footer>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="ranking.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ラウンド履歴</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c7a3f">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 ラウンド履歴</h1>
+            <nav>
+                <a href="index.html">ホーム</a>
+                <a href="players.html">プレイヤー管理</a>
+                <a href="round.html">ラウンド開始</a>
+                <a href="ranking.html">ランキング</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="history-section">
+                <div class="section-header">
+                    <h2>過去のラウンド</h2>
+                    <button class="btn btn-secondary" id="clearHistoryBtn">履歴をクリア</button>
+                </div>
+
+                <div id="historyList" class="history-list">
+                    <p class="empty-message">ラウンド履歴がありません</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 グランドゴルフアプリ</p>
+        </footer>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>
+

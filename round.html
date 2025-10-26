@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ラウンド進行</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c7a3f">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⛳ ラウンド進行</h1>
+            <nav>
+                <a href="index.html">ホーム</a>
+                <a href="players.html">プレイヤー管理</a>
+                <a href="round.html" class="active">ラウンド開始</a>
+                <a href="ranking.html">ランキング</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- プレイヤー選択画面 -->
+            <section id="playerSelectionSection" class="player-selection">
+                <h2>プレイヤーを選択</h2>
+                <div id="playerSelectionList" class="player-selection-grid"></div>
+                <div class="selection-actions">
+                    <button class="btn btn-primary" id="startRoundBtn" disabled>
+                        ラウンド開始（<span id="selectedCount">0</span>人選択）
+                    </button>
+                </div>
+            </section>
+
+            <!-- ラウンド進行画面 -->
+            <section id="roundProgressSection" class="round-progress" style="display: none;">
+                <div class="round-header">
+                    <div class="hole-info">
+                        <h2>第 <span id="currentHole">1</span> ホール</h2>
+                        <p class="par-info" id="currentPar"></p>
+                    </div>
+                    <div class="progress-indicator">
+                        <span id="holeProgress">1/8</span>
+                    </div>
+                </div>
+
+                <div class="current-player-card">
+                    <div class="player-info-display">
+                        <h3 id="currentPlayerName">プレイヤー名</h3>
+                        <p class="current-score">
+                            現在のスコア: <span id="currentPlayerScore">0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stroke-input-area">
+                    <h3>打数を入力</h3>
+                    
+                    <div class="voice-input-section">
+                        <button type="button" class="btn-voice" id="voiceBtn">
+                            🎤 音声入力
+                        </button>
+                        <p class="voice-hint">「3打」「4打」などと話してください</p>
+                        <div id="voiceStatus" class="voice-status"></div>
+                    </div>
+
+                    <div class="stroke-buttons">
+                        <button class="stroke-btn" data-strokes="1">
+                            <span class="stroke-number">1打</span>
+                            <span class="stroke-name">ホールインワン!</span>
+                        </button>
+                        <button class="stroke-btn" data-strokes="2">
+                            <span class="stroke-number">2打</span>
+                            <span class="stroke-name">バーディー</span>
+                        </button>
+                        <button class="stroke-btn" data-strokes="3">
+                            <span class="stroke-number">3打</span>
+                            <span class="stroke-name">パー</span>
+                        </button>
+                        <button class="stroke-btn" data-strokes="4">
+                            <span class="stroke-number">4打</span>
+                            <span class="stroke-name">ボギー</span>
+                        </button>
+                        <button class="stroke-btn" data-strokes="5">
+                            <span class="stroke-number">5打</span>
+                            <span class="stroke-name">ダブルボギー</span>
+                        </button>
+                        <button class="stroke-btn" data-strokes="6">
+                            <span class="stroke-number">6打</span>
+                            <span class="stroke-name">トリプルボギー</span>
+                        </button>
+                    </div>
+
+                    <div class="manual-input">
+                        <label>手動入力:</label>
+                        <input type="number" id="manualStrokes" min="1" max="99" placeholder="打数">
+                        <button class="btn btn-secondary" id="manualSubmitBtn">確定</button>
+                    </div>
+                </div>
+
+                <div class="scorecard-summary">
+                    <div class="scorecard-header">
+                        <h3>スコアカード</h3>
+                        <button class="btn btn-secondary btn-small" id="editScoreBtn">スコア修正</button>
+                    </div>
+                    <div id="scorecardTable" class="scorecard-mini"></div>
+                </div>
+
+                <div class="round-actions">
+                    <button class="btn btn-secondary" id="prevHoleBtn" style="display: none;">← 前のホールに戻る</button>
+                    <button class="btn btn-secondary" id="pauseRoundBtn">一時停止</button>
+                    <button class="btn btn-danger" id="endRoundBtn">ラウンド終了</button>
+                </div>
+                
+                <div class="edit-mode-notice" id="editModeNotice" style="display: none;">
+                    <p>⚠️ 修正モード：スコアカードをタップして修正できます</p>
+                    <button class="btn btn-primary" id="exitEditModeBtn">修正完了</button>
+                </div>
+            </section>
+
+            <!-- ラウンド完了画面 -->
+            <section id="roundCompleteSection" class="round-complete" style="display: none;">
+                <div class="complete-header">
+                    <div class="complete-icon">🎉</div>
+                    <h2>ラウンド完了！</h2>
+                </div>
+
+                <div id="finalScorecard" class="final-scorecard"></div>
+
+                <div class="complete-actions">
+                    <button class="btn btn-success" id="exportRoundCsvBtn">📤 CSV出力（集計担当者へ）</button>
+                    <button class="btn btn-secondary" id="editCompletedRoundBtn">スコアを修正</button>
+                    <button class="btn btn-secondary" id="backToHomeBtn">ホームへ</button>
+                    <button class="btn btn-primary" id="viewRankingBtn">ランキングを見る</button>
+                    <button class="btn btn-primary" id="newRoundBtn">新規ラウンド</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 グランドゴルフアプリ</p>
+        </footer>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="round.js"></script>
+</body>
+</html>
+
