@@ -91,7 +91,8 @@ function handleFileImport(event) {
 
 // CSV解析
 function parseCSV(csvText) {
-    const lines = csvText.trim().split('\n');
+    // 改行コードを統一（\r\n, \n, \r すべてに対応）
+    const lines = csvText.trim().split(/\r?\n|\r/);
     if (lines.length < 2) {
         throw new Error('CSVファイルが空です');
     }
@@ -214,13 +215,18 @@ function applyFilters() {
 // ランキングテーブルを更新
 function updateRankingTable() {
     const tbody = document.getElementById('rankingBody');
+    const cardsContainer = document.getElementById('rankingCards');
 
     if (filteredData.length === 0) {
+        // テーブル表示
         tbody.innerHTML = '<tr><td colspan="7" class="empty-message">データがありません。CSVファイルをインポートしてください。</td></tr>';
+        // カード表示
+        cardsContainer.innerHTML = '<div class="empty-message">データがありません。CSVファイルをインポートしてください。</div>';
         updateStatsSummary();
         return;
     }
 
+    // テーブル表示（デスクトップ用）
     tbody.innerHTML = filteredData.map((record, index) => {
         const rank = index + 1;
         const age = calculateAge(record.birthDate);
@@ -241,6 +247,34 @@ function updateRankingTable() {
                 <td>${record.playDate || '-'}</td>
                 <td style="font-weight: 700; color: var(--accent-color);">${record.totalScore}点</td>
             </tr>
+        `;
+    }).join('');
+
+    // カード表示（モバイル用）
+    cardsContainer.innerHTML = filteredData.map((record, index) => {
+        const rank = index + 1;
+        const age = calculateAge(record.birthDate);
+        const rankClass = rank <= 3 ? `rank-${rank}` : '';
+
+        let rankDisplay = rank;
+        if (rank === 1) rankDisplay = '🥇';
+        else if (rank === 2) rankDisplay = '🥈';
+        else if (rank === 3) rankDisplay = '🥉';
+        else rankDisplay = rank;
+
+        return `
+            <div class="ranking-card">
+                <div class="rank-badge ${rankClass}">${rankDisplay}</div>
+                <div class="ranking-info">
+                    <div class="player-name">${record.fullName}</div>
+                    <div class="player-details">
+                        <span>${record.gender}</span>
+                        <span>${age}歳</span>
+                        <span>${record.playDate || '-'}</span>
+                    </div>
+                </div>
+                <div class="score-badge">${record.totalScore}点</div>
+            </div>
         `;
     }).join('');
 
